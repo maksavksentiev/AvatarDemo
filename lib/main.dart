@@ -9,7 +9,7 @@ import 'package:avatar_demo/provider/avatar_provider.dart';
 import 'package:avatar_demo/bloc/pages/avatar_page_bloc.dart';
 import 'package:avatar_demo/bloc/avatar_bloc.dart';
 import 'package:avatar_demo/bloc/avatar_event.dart';
-import 'package:avatar_demo/utils/app_fonts.dart';
+import 'package:avatar_demo/core/theme/design_system.dart';
 import 'package:avatar_demo/core/di/service_locator.dart';
 import 'package:avatar_demo/l10n/app_localizations.dart';
 
@@ -38,28 +38,7 @@ class MyApp extends StatelessWidget {
       supportedLocales: const [
         Locale('en', ''),
       ],
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
-        useMaterial3: true,
-        fontFamily: AppFonts.italianPlateNo2Expanded,
-        textTheme: const TextTheme(
-          displayLarge: TextStyle(fontFamily: AppFonts.italianPlateNo2Expanded),
-          displayMedium: TextStyle(fontFamily: AppFonts.italianPlateNo2Expanded),
-          displaySmall: TextStyle(fontFamily: AppFonts.italianPlateNo2Expanded),
-          headlineLarge: TextStyle(fontFamily: AppFonts.italianPlateNo2Expanded),
-          headlineMedium: TextStyle(fontFamily: AppFonts.italianPlateNo2Expanded),
-          headlineSmall: TextStyle(fontFamily: AppFonts.italianPlateNo2Expanded),
-          titleLarge: TextStyle(fontFamily: AppFonts.italianPlateNo2Expanded),
-          titleMedium: TextStyle(fontFamily: AppFonts.italianPlateNo2Expanded),
-          titleSmall: TextStyle(fontFamily: AppFonts.italianPlateNo2Expanded),
-          bodyLarge: TextStyle(fontFamily: AppFonts.italianPlateNo2Expanded),
-          bodyMedium: TextStyle(fontFamily: AppFonts.italianPlateNo2Expanded),
-          bodySmall: TextStyle(fontFamily: AppFonts.italianPlateNo2Expanded),
-          labelLarge: TextStyle(fontFamily: AppFonts.italianPlateNo2Expanded),
-          labelMedium: TextStyle(fontFamily: AppFonts.italianPlateNo2Expanded),
-          labelSmall: TextStyle(fontFamily: AppFonts.italianPlateNo2Expanded),
-        ),
-      ),
+      theme: AppTheme.light,
       home: const HomePage(),
       debugShowCheckedModeBanner: false,
     );
@@ -71,10 +50,10 @@ class HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Avatar Demo - Choose Implementation', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),),
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        title: Text(l10n.homeTitle, style: AppTypography.homeButton),
       ),
       body: Center(
         child: Column(
@@ -85,11 +64,11 @@ class HomePage extends StatelessWidget {
                 Get.to(() => const AvatarPageGetX());
               },
               style: ElevatedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxxxl, vertical: AppSpacing.xl),
               ),
-              child: const Text('GetX Implementation', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),),
+              child: Text(l10n.getxImplementation, style: AppTypography.homeButton),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.xl),
             ElevatedButton(
               onPressed: () {
                 Navigator.push(
@@ -103,11 +82,11 @@ class HomePage extends StatelessWidget {
                 );
               },
               style: ElevatedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxxxl, vertical: AppSpacing.xl),
               ),
-              child: const Text('Provider Implementation', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),),
+              child: Text(l10n.providerImplementation, style: AppTypography.homeButton),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.xl),
             ElevatedButton(
               onPressed: () {
                 Navigator.push(
@@ -121,9 +100,9 @@ class HomePage extends StatelessWidget {
                 );
               },
               style: ElevatedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xxxxl, vertical: AppSpacing.xl),
               ),
-              child: const Text('BloC Implementation', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),),
+              child: Text(l10n.blocImplementation, style: AppTypography.homeButton),
             ),
           ],
         ),

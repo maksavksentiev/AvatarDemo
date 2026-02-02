@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:avatar_demo/core/theme/design_system.dart';
+import 'package:avatar_demo/l10n/app_localizations.dart';
 import 'package:avatar_demo/models/avatar.dart';
 import 'package:avatar_demo/widgets/widgets.dart';
 import 'package:avatar_demo/models/filter_type.dart';
@@ -22,8 +24,8 @@ class AvatarPageGetX extends StatelessWidget {
       ),
       body: Column(
         children: [
-          _buildTitle(),
-          _buildFilterBar(controller),
+          _buildTitle(context),
+          _buildFilterBar(context, controller),
           Expanded(
             child: Obx(() {
               if (controller.avatars.isEmpty) {
@@ -39,28 +41,22 @@ class AvatarPageGetX extends StatelessWidget {
     );
   }
 
-  Widget _buildTitle() {
-    return const Padding(
-      padding: EdgeInsets.fromLTRB(16, 8, 16, 16),
+  Widget _buildTitle(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return Padding(
+      padding: AppSpacing.titlePadding,
       child: Align(
         alignment: Alignment.centerLeft,
-        child: Text(
-          'All avatars',
-          style: TextStyle(
-            fontSize: 28,
-            fontWeight: FontWeight.bold,
-            color: Colors.black,
-          ),
-        ),
+        child: Text(l10n.allAvatars, style: AppTypography.pageTitle),
       ),
     );
   }
 
-  Widget _buildFilterBar(AvatarController controller) {
+  Widget _buildFilterBar(BuildContext context, AvatarController controller) {
     return Obx(() {
       final filters = controller.filterState.value;
-      return Container(
-        padding: const EdgeInsets.all(16),
+        return Container(
+        padding: AppSpacing.filterBarPadding,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -73,16 +69,16 @@ class AvatarPageGetX extends StatelessWidget {
                       children: [
                           if (filters.hasActiveFilters)
                             Padding(
-                              padding: const EdgeInsets.only(right: 8),
+                              padding: const EdgeInsets.only(right: AppSpacing.md),
                               child: ClearFilterButton(
                                 onTap: () => controller.clearFilters(),
                               ),
                             ),
-                        _buildFilterChipButton(controller, FilterType.gender, filters.selectedGenders),
-                        const SizedBox(width: 8),
-                        _buildFilterChipButton(controller, FilterType.age, filters.selectedAgeRanges),
-                        const SizedBox(width: 8),
-                        _buildFilterChipButton(controller, FilterType.pose, filters.selectedPoses),
+                        _buildFilterChipButton(context, controller, FilterType.gender, filters.selectedGenders),
+                        const SizedBox(width: AppSpacing.md),
+                        _buildFilterChipButton(context, controller, FilterType.age, filters.selectedAgeRanges),
+                        const SizedBox(width: AppSpacing.md),
+                        _buildFilterChipButton(context, controller, FilterType.pose, filters.selectedPoses),
                       ],
                     ),
                   ),
@@ -95,9 +91,10 @@ class AvatarPageGetX extends StatelessWidget {
     });
   }
 
-  Widget _buildFilterChipButton(AvatarController controller, FilterType type, Set<dynamic> selectedValues) {
+  Widget _buildFilterChipButton(BuildContext context, AvatarController controller, FilterType type, Set<dynamic> selectedValues) {
+    final l10n = AppLocalizations.of(context)!;
     return FilterChipButton(
-      label: type.label,
+      label: l10n.filterTypeLabel(type),
       count: selectedValues.isNotEmpty
           ? selectedValues.length
           : null,
@@ -107,17 +104,23 @@ class AvatarPageGetX extends StatelessWidget {
   }
 
   Widget _buildAvatarGrid(List<Avatar> avatars) {
-    return GridView.builder(
-      padding: const EdgeInsets.all(16),
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 3,
-        crossAxisSpacing: 12,
-        mainAxisSpacing: 12,
-        childAspectRatio: 0.737, // 112/152
-      ),
-      itemCount: avatars.length,
-      itemBuilder: (context, index) {
-        return AvatarCard(avatar: avatars[index]);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final crossAxisCount =
+            AppSpacing.getGridCrossAxisCount(constraints.maxWidth);
+        return GridView.builder(
+          padding: AppSpacing.screenPadding,
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: crossAxisCount,
+            crossAxisSpacing: AppSpacing.gridSpacing,
+            mainAxisSpacing: AppSpacing.gridSpacing,
+            childAspectRatio: AppSpacing.gridAspectRatio,
+          ),
+          itemCount: avatars.length,
+          itemBuilder: (context, index) {
+            return AvatarCard(avatar: avatars[index]);
+          },
+        );
       },
     );
   }
@@ -137,12 +140,13 @@ class AvatarPageGetX extends StatelessWidget {
       context: Get.context!,
       isScrollControlled: true,
       useSafeArea: true,
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColors.overlayStart,
       builder: (context) {
+        final l10n = AppLocalizations.of(context)!;
         return FilterModal(
-          title: type.label,
+          title: l10n.filterTypeLabel(type),
           filterType: type,
-          options: FilterUtils.getFilterOptions(type),
+          options: l10n.getFilterOptions(type),
           selectedValues: selectedValues,
           onSave: (selected) {
             switch (type) {

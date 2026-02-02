@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:avatar_demo/core/theme/design_system.dart';
+import 'package:avatar_demo/l10n/app_localizations.dart';
 import 'package:avatar_demo/models/avatar.dart';
 
 class AvatarCard extends StatelessWidget {
@@ -12,8 +14,8 @@ class AvatarCard extends StatelessWidget {
     this.isSelected = false,
   });
 
-  String _getGenderText() {
-    return avatar.gender.label;
+  String _getGenderText(BuildContext context) {
+    return AppLocalizations.of(context)!.genderLabel(avatar.gender);
   }
 
   int _getAgeNumber() {
@@ -34,14 +36,14 @@ class AvatarCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: AppRadius.card,
         border: Border.all(
-          color: isSelected ? Colors.blue : Colors.grey[300]!,
+          color: isSelected ? AppColors.selectedBorder : AppColors.border,
           width: isSelected ? 2 : 1,
         ),
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: AppRadius.card,
         child: Stack(
           fit: StackFit.expand,
           children: [
@@ -50,13 +52,13 @@ class AvatarCard extends StatelessWidget {
               imageUrl: avatar.imageUrl,
               fit: BoxFit.cover,
               placeholder: (context, url) => Container(
-                color: Colors.grey[200],
+                color: AppColors.loading,
                 child: const Center(
                   child: CircularProgressIndicator(strokeWidth: 2),
                 ),
               ),
               errorWidget: (context, url, error) => Container(
-                color: Colors.grey[300],
+                color: AppColors.placeholder,
                 child: const Icon(Icons.person, size: 50),
               ),
             ),
@@ -66,15 +68,15 @@ class AvatarCard extends StatelessWidget {
               left: 0,
               right: 0,
               child: Container(
-                height: 60,
-                decoration: BoxDecoration(
+                height: AppSpacing.avatarOverlayHeight,
+                decoration: const BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      Colors.transparent,
-                      Colors.black.withValues(alpha: 0.7),
-                      Colors.black.withValues(alpha: 0.9),
+                      AppColors.overlayStart,
+                      AppColors.overlayMid,
+                      AppColors.overlayEnd,
                     ],
                   ),
                 ),
@@ -86,29 +88,21 @@ class AvatarCard extends StatelessWidget {
               left: 0,
               right: 0,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+                padding: AppSpacing.avatarOverlayPadding,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Text(
                       avatar.name,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                      ),
+                      style: AppTypography.cardTitle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: AppSpacing.gapXs),
                     Text(
-                      '${_getGenderText()} · ${_getAgeNumber()}',
-                      style: TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.normal,
-                        color: Colors.white.withValues(alpha: 0.9),
-                      ),
+                      '${_getGenderText(context)} · ${_getAgeNumber()}',
+                      style: AppTypography.cardSubtitle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
