@@ -86,7 +86,7 @@ class ClearFilterButton extends StatelessWidget {
           width: AppSpacing.filterChipSize,
           height: AppSpacing.filterChipSize,
           decoration: BoxDecoration(
-            color: AppColors.surface,
+            color: AppColors.background,
             borderRadius: AppRadius.clearButton,
             border: Border.all(
               color: AppColors.borderLight,
