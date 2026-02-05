@@ -99,7 +99,6 @@ class AvatarCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
-                    const SizedBox(height: AppSpacing.gapXs),
                     Text(
                       '${_getGenderText(context)} · ${_getAgeNumber()}',
                       style: AppTypography.cardSubtitle,

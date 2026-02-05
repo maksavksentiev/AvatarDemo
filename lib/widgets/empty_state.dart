@@ -13,7 +13,7 @@ class EmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Center(
+    return Align(
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -29,7 +29,6 @@ class EmptyState extends StatelessWidget {
               );
             },
           ),
-          const SizedBox(height: AppSpacing.xl),
           Text(
             l10n.nothingFoundWithFilters,
             textAlign: TextAlign.center,
@@ -45,8 +44,8 @@ class EmptyState extends StatelessWidget {
               child: ElevatedButton(
                 onPressed: onClearFilters,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: AppColors.surface,
-                  foregroundColor: AppColors.textSecondary,
+                  backgroundColor: AppColors.background,
+                  foregroundColor: AppColors.textPrimary,
                   padding: const EdgeInsets.symmetric(
                     horizontal: AppSpacing.xxxxl,
                     vertical: AppSpacing.xl,

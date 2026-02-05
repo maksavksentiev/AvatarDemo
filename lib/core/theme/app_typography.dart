@@ -11,8 +11,8 @@ abstract final class AppTypography {
   // Page title
   static const TextStyle pageTitle = TextStyle(
     fontFamily: _fontFamily,
-    fontSize: 28,
-    fontWeight: FontWeight.bold,
+    fontSize: 26,
+    fontWeight: FontWeight.w700,
     color: AppColors.textPrimary,
   );
 
@@ -27,9 +27,9 @@ abstract final class AppTypography {
   // Section / empty state
   static const TextStyle sectionTitle = TextStyle(
     fontFamily: _fontFamily,
-    fontSize: 20,
+    fontSize: 22,
     fontWeight: FontWeight.bold,
-    color: AppColors.textTertiary,
+    color: AppColors.textPrimary,
   );
 
   // Body
@@ -43,7 +43,7 @@ abstract final class AppTypography {
     fontFamily: _fontFamily,
     fontSize: 14,
     fontWeight: FontWeight.w600,
-    color: AppColors.textSecondary,
+    color: AppColors.textPrimary,
   );
   static const TextStyle bodySmall = TextStyle(
     fontFamily: _fontFamily,
@@ -55,9 +55,9 @@ abstract final class AppTypography {
   // Chip / filter
   static const TextStyle chip = TextStyle(
     fontFamily: _fontFamily,
-    fontSize: 14,
-    fontWeight: FontWeight.w500,
-    color: AppColors.textSecondary,
+    fontSize: 12,
+    fontWeight: FontWeight.w600,
+    color: AppColors.textPrimary,
   );
   static const TextStyle chipBadge = TextStyle(
     fontFamily: _fontFamily,
@@ -90,8 +90,8 @@ abstract final class AppTypography {
   static const TextStyle buttonSecondary = TextStyle(
     fontFamily: _fontFamily,
     fontSize: 16,
-    fontWeight: FontWeight.w500,
-    color: AppColors.textSecondary,
+    fontWeight: FontWeight.w600,
+    color: AppColors.textPrimary,
   );
   static const TextStyle homeButton = TextStyle(
     fontFamily: _fontFamily,

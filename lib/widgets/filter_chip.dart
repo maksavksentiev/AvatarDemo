@@ -25,7 +25,7 @@ class FilterChipButton extends StatelessWidget {
         child: Ink(
           padding: AppSpacing.chipPadding,
           decoration: BoxDecoration(
-            color: AppColors.surface,
+            color: AppColors.background,
             borderRadius: AppRadius.chip,
             border: Border.all(
               color: AppColors.borderLight,
@@ -37,7 +37,7 @@ class FilterChipButton extends StatelessWidget {
             children: [
               Text(label, style: AppTypography.chip),
               if (count != null && count! > 0) ...[
-                const SizedBox(width: AppSpacing.gapLg),
+                const SizedBox(width: AppSpacing.gapSm),
                 Container(
                   width: AppSpacing.filterBadgeSize,
                   height: AppSpacing.filterBadgeSize,
@@ -93,10 +93,10 @@ class ClearFilterButton extends StatelessWidget {
               width: 1,
             ),
           ),
-          child: Icon(
+          child: const Icon(
             Icons.close,
             size: AppSpacing.filterChipIconSize,
-            color: AppColors.textSecondary,
+            color: AppColors.textPrimary,
           ),
         ),
       ),

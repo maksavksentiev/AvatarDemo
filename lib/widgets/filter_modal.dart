@@ -80,9 +80,10 @@ class _FilterModalState extends State<FilterModal> {
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.gapLg),
+          const SizedBox(height: AppSpacing.gapXxl),
           Flexible(
             child: ListView.builder(
+              padding: EdgeInsets.zero,
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: widget.options.length,
@@ -138,7 +139,7 @@ class _FilterModalState extends State<FilterModal> {
               },
             ),
           ),
-          const SizedBox(height: AppSpacing.gapXxl),
+          const SizedBox(height: AppSpacing.gapXxxl),
           SizedBox(
             width: double.infinity,
             child: ElevatedButton(
@@ -149,7 +150,7 @@ class _FilterModalState extends State<FilterModal> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
                 foregroundColor: AppColors.textOnDark,
-                padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxl),
+                padding: const EdgeInsets.symmetric(vertical: AppSpacing.xxxl),
                 elevation: 0,
                 shape: RoundedRectangleBorder(
                   borderRadius: AppRadius.primaryButton,
@@ -189,8 +190,9 @@ class _CustomSquareCheckbox extends StatelessWidget {
           borderRadius: AppRadius.checkbox,
         ),
         child: value
-            ? Icon(
+            ? const Icon(
                 Icons.check,
+                weight: 700,
                 color: AppColors.textOnDark,
                 size: AppSpacing.checkboxIconSize,
               )
